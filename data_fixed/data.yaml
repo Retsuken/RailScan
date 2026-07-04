@@ -1,0 +1,6 @@
+path: C:\Users\evgen\Desktop\yolov3-master\data_fixed
+train: images/train
+val: images/val
+test: images/test
+nc: 4
+names: ['side_frame', 'wheel', 'axle_box', 'spring_unit']

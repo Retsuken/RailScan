@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчет по детекции частей вагонов</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header { background: white; padding: 30px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+        .stat-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .stat-value { font-size: 24px; font-weight: bold; color: #333; }
+        .stat-label { color: #666; font-size: 14px; margin-top: 5px; }
+        .frames-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 30px; }
+        .frame-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .frame-card:hover { transform: translateY(-5px); }
+        .frame-card img { width: 100%; height: 200px; object-fit: cover; }
+        .frame-info { padding: 15px; }
+        .frame-title { font-weight: bold; margin-bottom: 5px; }
+        .classes-section { background: white; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .class-item { display: flex; align-items: center; margin: 10px 0; padding: 10px; background: #f9f9f9; border-radius: 5px; }
+        .class-color { width: 20px; height: 20px; border-radius: 50%; margin-right: 10px; }
+        h1, h2 { color: #333; }
+        .timestamp { color: #666; font-size: 12px; }
+        .info-box { margin-top: 40px; padding: 20px; background: white; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Отчет по детекции частей вагонов</h1>
+            <p>Анализ видео с использованием YOLO сегментации</p>
+            <p class="timestamp">Сгенерировано: 27.12.2025 11:55</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">6.4 сек</div>
+                <div class="stat-label">Длительность видео</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Интервалов детекции</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">102</div>
+                <div class="stat-label">Сохранено кадров</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">14.2 сек</div>
+                <div class="stat-label">Общее время детекции</div>
+            </div>
+        </div>
+
+        <div class="classes-section">
+            <h2>🎨 Классы объектов</h2>
+            
+            <div class="class-item">
+                <div class="class-color" style="background-color: #FF6B6B"></div>
+                <div>
+                    <strong>side_frame</strong> (ID: 0)<br>
+                    <small>Интервалов: 1 | Время: 4.0 сек</small>
+                </div>
+            </div>
+            
+            <div class="class-item">
+                <div class="class-color" style="background-color: #4ECDC4"></div>
+                <div>
+                    <strong>wheel</strong> (ID: 1)<br>
+                    <small>Интервалов: 1 | Время: 3.5 сек</small>
+                </div>
+            </div>
+            
+            <div class="class-item">
+                <div class="class-color" style="background-color: #45B7D1"></div>
+                <div>
+                    <strong>axle_box</strong> (ID: 2)<br>
+                    <small>Интервалов: 2 | Время: 3.2 сек</small>
+                </div>
+            </div>
+            
+            <div class="class-item">
+                <div class="class-color" style="background-color: #96CEB4"></div>
+                <div>
+                    <strong>spring_unit</strong> (ID: 3)<br>
+                    <small>Интервалов: 1 | Время: 3.5 сек</small>
+                </div>
+            </div>
+            
+        </div>
+
+        <h2>📸 Кадры с обнаружениями</h2>
+        <div class="frames-grid">
+            
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000000.jpg" alt="frame_000000.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000000.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000001.jpg" alt="frame_000001.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000001.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000002.jpg" alt="frame_000002.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000002.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000003.jpg" alt="frame_000003.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000003.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000004.jpg" alt="frame_000004.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000004.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000005.jpg" alt="frame_000005.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000005.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000006.jpg" alt="frame_000006.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000006.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000007.jpg" alt="frame_000007.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000007.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000008.jpg" alt="frame_000008.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000008.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000009.jpg" alt="frame_000009.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000009.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000010.jpg" alt="frame_000010.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000010.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+                <div class="frame-card">
+                    <img src="detection_frames/frame_000011.jpg" alt="frame_000011.jpg" loading="lazy">
+                    <div class="frame-info">
+                        <div class="frame-title">frame_000011.jpg</div>
+                        <small>Кадр с обнаружениями</small>
+                    </div>
+                </div>
+                
+        </div>
+
+        <div class="info-box">
+            <h3>📊 Дополнительная информация</h3>
+            <p><strong>Всего кадров с детекциями:</strong> 97</p>
+            <p><strong>Папка с кадрами:</strong> detection_frames/</p>
+            <p><strong>Монтаж кадров:</strong> detection_montage.jpg</p>
+            <p><strong>Данные в JSON:</strong> timeline_data.json</p>
+            <p><strong>Текстовый отчет:</strong> timeline_report.txt</p>
+            <p><strong>График таймлайна:</strong> wagon_timeline.png</p>
+        </div>
+    </div>
+</body>
+</html>
